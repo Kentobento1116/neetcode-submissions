@@ -1,0 +1,14 @@
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> value_index;
+        for (int i = 0; i < nums.size(); ++i) {
+            int difference = target - nums[i];
+            if (value_index.contains(difference)) {
+                return {value_index[difference], i};
+            }
+            value_index[nums[i]] = i;
+        }
+        return {};
+    }
+};
